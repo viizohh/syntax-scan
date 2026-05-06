@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>syntax / archive</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="desktop-shell">
+        <!-- Top-left back link -->
+        <div class="back-link">
+            <a href="/">&lt; index</a>
+        </div>
+
+        <!-- Status line -->
+        <div class="status-line">
+            syntax v1.0.0 · passive recon · ephemeral
+        </div>
+
+        <!-- Main syntax window - left upper -->
+        <div class="window main-window">
+            <div class="titlebar">
+                <span>syntax.exe</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <pre class="logo-desktop">
+███████╗██╗   ██╗███╗   ██╗████████╗ █████╗ ██╗  ██╗
+██╔════╝╚██╗ ██╔╝████╗  ██║╚══██╔══╝██╔══██╗╚██╗██╔╝
+███████╗ ╚████╔╝ ██╔██╗ ██║   ██║   ███████║ ╚███╔╝
+╚════██║  ╚██╔╝  ██║╚██╗██║   ██║   ██╔══██║ ██╔██╗
+███████║   ██║   ██║ ╚████║   ██║   ██║  ██║██╔╝ ██╗
+╚══════╝   ╚═╝   ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+                </pre>
+                <p class="subtitle-desktop">passive reconnaissance interface</p>
+                <nav class="nav-desktop">
+                    <a href="/home" class="active">home</a>
+                    <a href="/scan">scan</a>
+                    <a href="/about">about</a>
+                    <a href="/contact">contact</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Scan object window - right upper -->
+        <div class="window scan-object-window">
+            <div class="titlebar">
+                <span>SCAN_OBJECT_019.DAT</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="object-preview">
+                    <pre class="ascii-preview">
+┌──────────────────────────────┐
+│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│ ░░██████░░░░░░░░░░░░░░░░░░░░ │
+│ ░░██████░░████████░░░░░░░░░░ │
+│ ░░██████░░████████░░░░░░░░░░ │
+│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
+└──────────────────────────────┘
+                    </pre>
+                </div>
+                <p class="object-label">type: domain scanner</p>
+                <p class="object-label">protocol: passive</p>
+                <p class="object-label">status: ready</p>
+                <a href="/scan" class="btn-desktop">OPEN SCANNER &gt;&gt;</a>
+            </div>
+        </div>
+
+        <!-- Terminal fragment - left lower -->
+        <div class="window terminal-window">
+            <div class="titlebar">
+                <span>terminal_fragment_07.log</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <pre class="terminal-fragment">
+$ ./syntax --enumerate example.com
+[*] dns lookup complete
+[*] 12 subdomains discovered
+[*] 4 security issues detected
+[*] report generated: scan_20260503.md
+
+$ _
+                </pre>
+            </div>
+        </div>
+
+        <!-- Archive info window - right lower -->
+        <div class="window archive-info-window">
+            <div class="titlebar">
+                <span>archive_node.txt</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <p class="archive-text">passive recon only</p>
+                <p class="archive-text">ephemeral results</p>
+                <p class="archive-text">no data retention</p>
+                <p class="archive-text">no exploitation</p>
+                <div class="archive-links">
+                    <a href="/about">about</a> · <a href="/contact">contact</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop icon -->
+        <div class="desktop-icon-wrapper">
+            <pre class="icon-graphic">
+┌────┐
+│ ▓▓ │
+│ ▓▓ │
+└────┘
+            </pre>
+            <span class="icon-label">scan_tools</span>
+        </div>
+    </div>
+
+    <script src="/static/home.js"></script>
+</body>
+</html>

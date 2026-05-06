@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>syntax / scan</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="desktop-shell">
+        <!-- Back link -->
+        <div class="back-link">
+            <a href="/home">&lt; home</a>
+        </div>
+
+        <!-- Status line -->
+        <div class="status-line">
+            syntax v1.0.0 · passive recon · ephemeral
+        </div>
+
+        <!-- Main scan form window - left side -->
+        <div class="window scan-input-window">
+            <div class="titlebar">
+                <span>SCAN_INPUT.EXE</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <h2>&gt; run security scan</h2>
+                <form id="scan-form">
+                    <div class="form-group">
+                        <label for="domain">$ target domain</label>
+                        <input
+                            type="text"
+                            id="domain"
+                            name="domain"
+                            placeholder="example.com"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required
+                        >
+                    </div>
+                    <button type="submit" id="scan-btn">EXECUTE SCAN &gt;&gt;</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Info window - right side -->
+        <div class="window scan-info-window">
+            <div class="titlebar">
+                <span>scan_parameters.txt</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <p><strong>what gets scanned:</strong></p>
+                <ul class="scan-info-list">
+                    <li>dns records (a, mx, txt, ns)</li>
+                    <li>subdomain enumeration (100+ common)</li>
+                    <li>security headers (hsts, csp, x-frame)</li>
+                    <li>tls certificate (expiration, issuer)</li>
+                    <li>email security (dmarc, spf, dkim)</li>
+                    <li>port scanning (40+ risky ports)</li>
+                    <li>cloud infrastructure (aws, azure, gcp)</li>
+                </ul>
+                <p><strong>scan time:</strong> ~15-30 seconds</p>
+                <p><strong>method:</strong> passive reconnaissance only</p>
+                <p><strong>storage:</strong> results ephemeral (not stored)</p>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading-window hidden">
+            <div class="window">
+                <div class="titlebar">
+                    <span>Processing...</span>
+                    <div class="window-controls">
+                        <span class="window-control">_</span>
+                        <span class="window-control">□</span>
+                        <span class="window-control">×</span>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <pre class="loading-spinner">
+ ███████╗██╗   ██╗███╗   ██╗████████╗ █████╗ ██╗  ██╗
+ ██╔════╝╚██╗ ██╔╝████╗  ██║╚══██╔══╝██╔══██╗╚██╗██╔╝
+ ███████╗ ╚████╔╝ ██╔██╗ ██║   ██║   ███████║ ╚███╔╝
+ ╚════██║  ╚██╔╝  ██║╚██╗██║   ██║   ██╔══██║ ██╔██╗
+ ███████║   ██║   ██║ ╚████║   ██║   ██║  ██║██╔╝ ██╗
+ ╚══════╝   ╚═╝   ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+                    </pre>
+                    <p id="scan-status">initializing scan...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results" class="results-shell hidden">
+            <!-- Summary window -->
+            <div class="window results-summary-window">
+                <div class="titlebar">
+                    <span>SCAN_RESULTS.DAT</span>
+                    <div class="window-controls">
+                        <span class="window-control">_</span>
+                        <span class="window-control">□</span>
+                        <span class="window-control">×</span>
+                    </div>
+                </div>
+                <div class="window-body results-summary">
+                    <h2>[scan complete]</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="label">domain:</span>
+                            <span id="result-domain" class="value">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">scan id:</span>
+                            <span id="result-scan-id" class="value">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">risk level:</span>
+                            <span id="result-risk" class="value risk-badge">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">findings:</span>
+                            <span id="result-total" class="value">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Severity Breakdown -->
+                    <div class="severity-breakdown">
+                        <h3>[severity breakdown]</h3>
+                        <table class="severity-table">
+                            <thead>
+                                <tr>
+                                    <th>severity</th>
+                                    <th>count</th>
+                                    <th>bar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="severity-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Export Buttons -->
+                    <div class="export-buttons">
+                        <button id="export-md" class="btn-secondary">DOWNLOAD .MD</button>
+                        <button id="export-pdf" class="btn-secondary">DOWNLOAD .PDF</button>
+                        <button id="new-scan" class="btn-tertiary">NEW SCAN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Findings window -->
+            <div class="window findings-window">
+                <div class="titlebar">
+                    <span>findings_log.txt</span>
+                    <div class="window-controls">
+                        <span class="window-control">_</span>
+                        <span class="window-control">□</span>
+                        <span class="window-control">×</span>
+                    </div>
+                </div>
+                <div class="window-body findings-container">
+                    <h3>[detailed findings]</h3>
+                    <div id="findings-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metadata window -->
+            <div class="window metadata-window">
+                <div class="titlebar">
+                    <span>technical_data.log</span>
+                    <div class="window-controls">
+                        <span class="window-control">_</span>
+                        <span class="window-control">□</span>
+                        <span class="window-control">×</span>
+                    </div>
+                </div>
+                <div class="window-body metadata-container">
+                    <h3>[technical details]</h3>
+                    <div id="metadata-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taskbar for minimized windows -->
+        <div id="taskbar" class="taskbar">
+            <div id="taskbar-buttons" class="taskbar-buttons">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/scan.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>syntax / about</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="desktop-shell">
+        <!-- Back link -->
+        <div class="back-link">
+            <a href="/home">&lt; home</a>
+        </div>
+
+        <!-- Status line -->
+        <div class="status-line">
+            syntax v1.0.0 · passive recon · ephemeral
+        </div>
+
+        <!-- About window -->
+        <div class="window main-window">
+            <div class="titlebar">
+                <span>about.txt</span>
+                <div class="window-controls">
+                    <span class="window-control">_</span>
+                    <span class="window-control">□</span>
+                    <span class="window-control">×</span>
+                </div>
+            </div>
+            <div class="window-body">
+                <h2>&gt; what is syntax?</h2>
+                <p>syntax is a passive reconnaissance tool for understanding the security posture of web domains. no exploitation, no active probing—just information gathering using publicly available data.</p>
+
+                <h3>&gt; what it scans</h3>
+                <ul class="scan-info-list">
+                    <li><strong>dns records:</strong> a, mx, txt, ns records to understand domain infrastructure</li>
+                    <li><strong>subdomains:</strong> enumerate common subdomains to map the attack surface</li>
+                    <li><strong>security headers:</strong> check for hsts, csp, x-frame-options and other protective headers</li>
+                    <li><strong>tls certificates:</strong> validate expiration dates and certificate chains</li>
+                    <li><strong>email security:</strong> verify dmarc, spf, and dkim configurations</li>
+                    <li><strong>exposed ports:</strong> identify publicly accessible services on non-standard ports</li>
+                    <li><strong>cloud infrastructure:</strong> detect aws, azure, gcp, and cloudflare services</li>
+                    <li><strong>sensitive files:</strong> check for accidentally exposed config files and backups</li>
+                    <li><strong>admin panels:</strong> discover login pages and management interfaces</li>
+                </ul>
+
+                <h3>&gt; future implementations</h3>
+                <ul class="scan-info-list">
+                    <li><strong>javascript analysis:</strong> detect outdated libraries with known vulnerabilities</li>
+                    <li><strong>ssl/tls testing:</strong> deep analysis of cipher suites and protocol weaknesses</li>
+                    <li><strong>cors policy checks:</strong> identify overly permissive cross-origin configurations</li>
+                    <li><strong>cdn detection:</strong> map content delivery networks and edge locations</li>
+                    <li><strong>technology fingerprinting:</strong> identify frameworks, cms platforms, and server software</li>
+                    <li><strong>historical data:</strong> track security posture changes over time</li>
+                    <li><strong>api endpoint discovery:</strong> find and catalog exposed api routes</li>
+                </ul>
+
+                <h3>&gt; why this matters</h3>
+                <p>most security issues aren't from sophisticated zero-days. they're from misconfigured headers, expired certificates, exposed admin panels, and forgotten test subdomains. syntax helps you find these before someone else does.</p>
+
+                <p>the scanner is intentionally passive—it only uses information that's already publicly available. this means you can scan any domain without permission (though you should still get permission before taking any action based on findings).</p>
+
+                <p>results are ephemeral and never stored. run a scan, review the findings, export if needed, and move on. no databases, no data retention, no tracking.</p>
+
+                <div class="archive-links">
+                    <a href="/home">home</a> · <a href="/scan">scan</a> · <a href="/contact">contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/home.js"></script>
+</body>
+</html>
