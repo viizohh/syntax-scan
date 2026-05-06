@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-Security Scanner - Core scanning engine
-No database storage - results returned in-memory only
-"""
-
 import socket
 import subprocess
 import ssl
@@ -13,8 +8,6 @@ import http.client
 
 
 class SecurityScanner:
-    """Main scanner class - runs all security checks"""
-
     def __init__(self, domain: str):
         self.domain = domain.lower().strip()
         self.scan_id = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -32,7 +25,6 @@ class SecurityScanner:
         }
 
     def scan_all(self) -> Dict:
-        """Run all security checks"""
         print(f"[*] Scanning {self.domain}...")
 
         # Run all scanners
@@ -50,7 +42,6 @@ class SecurityScanner:
         return self.results
 
     def _scan_dns(self):
-        """DNS enumeration and analysis"""
         print("[*] Checking DNS records...")
 
         # Common subdomains
@@ -90,7 +81,6 @@ class SecurityScanner:
         self._detect_cloud_services_from_hostnames()
 
     def _detect_cloud_services_from_hostnames(self):
-        """Detect cloud provider services from hostname patterns"""
         print("[*] Detecting cloud infrastructure from hostnames...")
 
         # Cloud provider patterns
@@ -141,7 +131,6 @@ class SecurityScanner:
                             print(f"  [+] Detected {provider} {service_type}: {hostname}")
 
     def _detect_cloud_services_from_headers(self, headers: dict):
-        """Detect cloud provider from HTTP response headers"""
 
         detected = set()  # Avoid duplicates
 
@@ -182,7 +171,6 @@ class SecurityScanner:
                                 print(f"  [+] Detected {provider} via header: {header_name}")
 
     def _scan_security_headers(self):
-        """Check HTTP security headers"""
         print("[*] Analyzing security headers...")
 
         required_headers = {
@@ -263,7 +251,6 @@ class SecurityScanner:
             })
 
     def _scan_tls_certificate(self):
-        """Analyze TLS certificate"""
         print("[*] Checking TLS certificate...")
 
         try:
@@ -332,7 +319,6 @@ class SecurityScanner:
             })
 
     def _scan_email_security(self):
-        """Check email authentication (DMARC/SPF)"""
         print("[*] Checking email security...")
 
         # DMARC
@@ -399,7 +385,6 @@ class SecurityScanner:
             pass
 
     def _scan_ports(self):
-        """Comprehensive port scanning"""
         print("[*] Scanning common ports...")
 
         # Extended port list with severity classification
@@ -499,7 +484,6 @@ class SecurityScanner:
             pass
 
     def _grab_banner(self, ip: str, port: int) -> str:
-        """Attempt to grab service banner"""
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(2)
@@ -520,7 +504,6 @@ class SecurityScanner:
             return ''
 
     def _scan_exposed_files(self):
-        """Check for exposed sensitive files"""
         print("[*] Checking for exposed sensitive files...")
 
         # Format: (path, severity_if_200, severity_if_403, description)
@@ -583,7 +566,6 @@ class SecurityScanner:
             pass
 
     def _scan_admin_panels(self):
-        """Check for publicly accessible admin panels"""
         print("[*] Checking for exposed admin panels...")
 
         admin_paths = [
@@ -642,7 +624,6 @@ class SecurityScanner:
             pass
 
     def _generate_summary(self) -> Dict:
-        """Generate summary statistics"""
         findings = self.results["findings"]
 
         severity_counts = {
@@ -674,7 +655,6 @@ class SecurityScanner:
 
     @staticmethod
     def _get_header_remediation(header_name: str) -> str:
-        """Get remediation advice for missing headers"""
         remediation = {
             'strict-transport-security': 'Add header: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
             'content-security-policy': 'Add CSP header with appropriate directives for your application',

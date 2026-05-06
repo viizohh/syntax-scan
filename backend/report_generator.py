@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Report generators for Markdown and PDF
-"""
-
 from typing import Dict
 import tempfile
 import subprocess
@@ -10,8 +6,6 @@ from pathlib import Path
 
 
 class MarkdownReportGenerator:
-    """Generate Markdown security report"""
-
     def __init__(self, results: Dict):
         self.results = results
         self.domain = results['domain']
@@ -20,7 +14,6 @@ class MarkdownReportGenerator:
         self.summary = results['summary']
 
     def generate(self) -> str:
-        """Generate complete markdown report"""
         sections = [
             self._generate_header(),
             self._generate_ascii_art(),
@@ -165,7 +158,6 @@ Your domain appears to be well-configured. Continue monitoring for new vulnerabi
         return '\n'.join(sections)
 
     def _format_finding(self, finding: Dict) -> str:
-        """Format individual finding as markdown"""
         parts = [f"#### {finding['id']}: {finding['type']}\n"]
 
         parts.append(f"**Description**: {finding['description']}\n")
@@ -240,16 +232,12 @@ This report is for informational purposes only. Always verify findings and consu
 
 
 class PDFReportGenerator:
-    """Generate PDF report from Markdown"""
-
     def __init__(self, results: Dict):
         self.results = results
         self.domain = results['domain']
         self.scan_id = results['scan_id']
 
     def generate(self) -> str:
-        """Generate PDF report and return filepath"""
-
         # First generate markdown
         md_generator = MarkdownReportGenerator(self.results)
         markdown_content = md_generator.generate()

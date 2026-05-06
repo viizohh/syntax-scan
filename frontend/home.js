@@ -2,9 +2,6 @@
 
 console.log('[HOME.JS] Script loaded');
 
-/**
- * Make windows draggable
- */
 function makeDraggable(windowElement) {
     const titlebar = windowElement.querySelector('.titlebar');
     if (!titlebar) return;
@@ -71,9 +68,6 @@ function makeDraggable(windowElement) {
     }
 }
 
-/**
- * Initialize draggable windows
- */
 function initializeHome() {
     console.log('[HOME.JS] Initializing home page');
 

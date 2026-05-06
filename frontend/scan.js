@@ -2,12 +2,7 @@
 
 console.log('[SCAN.JS] Script loaded');
 
-/**
- * Security Scanner Frontend - scan.js
- * Y2K/Brutalist Windows 95 styled security scanner
- */
-
-// Mock scan data for when backend is unavailable
+// Mock scan data
 const MOCK_SCAN_DATA = {
     "domain": "example.com",
     "scan_id": "MOCK-20260506-140000",
@@ -75,12 +70,9 @@ const MOCK_SCAN_DATA = {
     }
 };
 
-// DOM elements (cached for performance)
+// DOM elements
 let elements = {};
 
-/**
- * Fetch with timeout wrapper
- */
 async function fetchWithTimeout(url, options = {}, timeout = 30000) {
     console.log('[SCAN.JS] Fetch request:', url, options);
     const controller = new AbortController();
@@ -104,9 +96,6 @@ async function fetchWithTimeout(url, options = {}, timeout = 30000) {
     }
 }
 
-/**
- * Show error message to user
- */
 function showError(message) {
     console.error('[SCAN.JS] Showing error:', message);
     elements.loading.classList.add('hidden');
@@ -124,9 +113,6 @@ function showError(message) {
     }, 5000);
 }
 
-/**
- * Reset form and UI state
- */
 function resetForm() {
     console.log('[SCAN.JS] Resetting form');
     elements.domainInput.value = '';
@@ -140,9 +126,6 @@ function resetForm() {
     window.currentScanDomain = null;
 }
 
-/**
- * Animate progress bar during scan
- */
 function animateProgress(duration = 15000) {
     console.log('[SCAN.JS] Animating progress bar');
     const steps = [
@@ -169,9 +152,6 @@ function animateProgress(duration = 15000) {
     return interval;
 }
 
-/**
- * Render summary section
- */
 function renderSummary(data) {
     console.log('[SCAN.JS] Rendering summary');
     const summary = data?.summary || {};
@@ -193,9 +173,6 @@ function renderSummary(data) {
     elements.resultRisk.className = `value risk-badge ${riskLevel}`;
 }
 
-/**
- * Render severity breakdown table
- */
 function renderSeverityTable(data) {
     console.log('[SCAN.JS] Rendering severity table');
     const counts = data?.summary?.severity_counts || {};
@@ -234,9 +211,6 @@ function renderSeverityTable(data) {
     });
 }
 
-/**
- * Render findings list
- */
 function renderFindings(data) {
     console.log('[SCAN.JS] Rendering findings');
     const findings = data?.findings || [];
@@ -306,9 +280,6 @@ function renderFindings(data) {
     container.appendChild(fragment);
 }
 
-/**
- * Render metadata section
- */
 function renderMetadata(data) {
     console.log('[SCAN.JS] Rendering metadata');
     const metadata = data?.metadata || {};
@@ -434,9 +405,6 @@ function renderMetadata(data) {
     }
 }
 
-/**
- * Handle scan form submission
- */
 async function handleScan(event) {
     event.preventDefault();
     console.log('[SCAN.JS] Form submit triggered');
@@ -554,9 +522,6 @@ async function handleScan(event) {
     }
 }
 
-/**
- * Handle Markdown export button
- */
 async function handleExportMD() {
     console.log('[SCAN.JS] Export MD clicked');
 
@@ -595,9 +560,6 @@ async function handleExportMD() {
     }
 }
 
-/**
- * Handle PDF export button
- */
 async function handleExportPDF() {
     console.log('[SCAN.JS] Export PDF clicked');
 
@@ -636,9 +598,6 @@ async function handleExportPDF() {
     }
 }
 
-/**
- * Make windows draggable
- */
 function makeDraggable(windowElement) {
     const titlebar = windowElement.querySelector('.titlebar');
     if (!titlebar) return;
@@ -705,9 +664,6 @@ function makeDraggable(windowElement) {
     }
 }
 
-/**
- * Add taskbar button for minimized window
- */
 function addTaskbarButton(windowElement) {
     const taskbarButtons = document.getElementById('taskbar-buttons');
     const titlebar = windowElement.querySelector('.titlebar');
@@ -738,9 +694,6 @@ function addTaskbarButton(windowElement) {
     taskbarButtons.appendChild(titlebarClone);
 }
 
-/**
- * Remove taskbar button for window
- */
 function removeTaskbarButton(windowElement) {
     const windowClasses = windowElement.className.split(' ');
     const windowId = windowClasses.find(c => c.includes('-window'));
@@ -752,9 +705,6 @@ function removeTaskbarButton(windowElement) {
     }
 }
 
-/**
- * Add window control functionality
- */
 function setupWindowControls() {
     document.querySelectorAll('.window').forEach(windowElement => {
         const controls = windowElement.querySelectorAll('.window-control');
@@ -800,9 +750,6 @@ function setupWindowControls() {
     });
 }
 
-/**
- * Make windows resizable
- */
 function makeResizable(windowElement) {
     // Add resize handles to window
     const handles = ['nw', 'ne', 'sw', 'se'];
@@ -902,10 +849,6 @@ function makeResizable(windowElement) {
     }
 }
 
-/**
- * Initialize application
- * Fixed DOMContentLoaded race condition
- */
 function initializeApp() {
     console.log('[SCAN.JS] Initializing app');
 

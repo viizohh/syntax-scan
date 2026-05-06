@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Security Scanner API - FastAPI backend
-Ephemeral scans - no database storage
-Results returned in-memory only
-"""
-
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -50,47 +44,37 @@ class ScanRequest(BaseModel):
         return v
 
 
-# In-memory cache for recent scans (expires after process restart)
-# For production, use Redis with TTL
+# 5 min in-memory cache
 SCAN_CACHE = {}
 
 
 @app.get("/")
 async def root():
-    """Redirect to home page"""
     return FileResponse(str(STATIC_DIR / "home.html"))
 
 
 @app.get("/home")
 async def home():
-    """Home page"""
     return FileResponse(str(STATIC_DIR / "home.html"))
 
 
 @app.get("/scan")
 async def scan_page():
-    """Scan page"""
     return FileResponse(str(STATIC_DIR / "scan.html"))
 
 
 @app.get("/about")
 async def about():
-    """About page"""
     return FileResponse(str(STATIC_DIR / "about.html"))
 
 
 @app.get("/contact")
 async def contact():
-    """Contact page"""
     return FileResponse(str(STATIC_DIR / "contact.html"))
 
 
 @app.post("/api/scan")
 async def scan_domain(request: ScanRequest):
-    """
-    Run security scan on domain
-    Returns results in JSON (ephemeral - not stored)
-    """
     try:
         # Check cache first (5 minute cache)
         cache_key = request.domain
@@ -112,10 +96,6 @@ async def scan_domain(request: ScanRequest):
 
 @app.post("/api/report/markdown")
 async def generate_markdown_report(request: ScanRequest, background_tasks: BackgroundTasks):
-    """
-    Generate and download Markdown report
-    File is temporary and deleted after download
-    """
     try:
         # Get scan results (from cache or run new scan)
         if request.domain in SCAN_CACHE:
@@ -154,10 +134,6 @@ async def generate_markdown_report(request: ScanRequest, background_tasks: Backg
 
 @app.post("/api/report/pdf")
 async def generate_pdf_report(request: ScanRequest, background_tasks: BackgroundTasks):
-    """
-    Generate and download PDF report
-    File is temporary and deleted after download
-    """
     try:
         # Get scan results
         if request.domain in SCAN_CACHE:
@@ -185,7 +161,6 @@ async def generate_pdf_report(request: ScanRequest, background_tasks: Background
 
 
 def cleanup_temp_file(filepath: str):
-    """Delete temporary file after response sent"""
     try:
         if os.path.exists(filepath):
             os.remove(filepath)
@@ -195,7 +170,6 @@ def cleanup_temp_file(filepath: str):
 
 @app.get("/health")
 async def health_check():
-    """Health check endpoint"""
     return {"status": "healthy", "service": "security-scanner"}
 
 
